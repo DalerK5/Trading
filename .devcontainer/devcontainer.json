@@ -1,0 +1,20 @@
+{
+  "name": "Virtual PC",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080",
+      "vncPort": "5901"
+    },
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y firefox-esr fonts-noto mousepad pcmanfm xterm",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Рабочий стол", "onAutoForward": "openBrowser" },
+    "5901": { "label": "VNC", "onAutoForward": "silent" }
+  },
+  "hostRequirements": { "cpus": 2 },
+  "shutdownAction": "stopContainer"
+}
